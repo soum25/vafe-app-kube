@@ -1,0 +1,12 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: vprodb
+spec:
+  selector:
+    app: vprodb
+  ports:
+  - port: 3306 #Front end port 
+    targetPort: vprodb-port #Cluster Port
+    protocol: TCP
+  type: ClusterIP
